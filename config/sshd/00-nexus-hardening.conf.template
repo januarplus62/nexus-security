@@ -1,0 +1,41 @@
+# NEXUS Security — SSH hardening (managed by /opt/nexus-security, profile: @PROFILE@)
+# Installed as /etc/ssh/sshd_config.d/00-nexus-hardening.conf. sshd uses the FIRST value it reads,
+# and this drop-in is included before the rest of sshd_config, so it takes precedence.
+# Never edit in place: change the template and run scripts/apply_ssh.sh (validates with sshd -t, arms rollback).
+
+# --- Authentication -------------------------------------------------------
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication @PASSWORD@
+@AUTHMETHODS@
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+UsePAM yes
+MaxAuthTries 3
+MaxSessions 2
+LoginGraceTime 30
+MaxStartups 5:50:10
+PermitUserEnvironment no
+AllowUsers @ALLOWUSERS@
+
+# --- Forwarding / features ------------------------------------------------
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
+AllowStreamLocalForwarding no
+GatewayPorts no
+PermitTunnel no
+
+# --- Session ---------------------------------------------------------------
+ClientAliveInterval 300
+ClientAliveCountMax 2
+# VERBOSE logs the key fingerprint of every login (used by the security monitor)
+LogLevel VERBOSE
+
+# --- Cryptography (OpenSSH 10.x; legacy RSA/SHA1/CBC/NIST-DH disabled) -------
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKeyAlgorithms ssh-ed25519,ssh-ed25519-cert-v01@openssh.com
+PubkeyAcceptedAlgorithms ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com

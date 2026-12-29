@@ -1,0 +1,7 @@
+[Unit]
+Description=NEXUS Security health check (OpenSSH, Tailscale, Fail2ban, UFW, updates)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/nexus-security/scripts/health_check.sh --alert
+SuccessExitStatus=1

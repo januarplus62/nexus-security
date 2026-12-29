@@ -1,0 +1,32 @@
+# Rahasia
+alerts.env
+*.pem
+*.key
+*.ppk
+id_*
+!id_*.example
+authorized_keys*
+known_hosts*
+
+# Data dari server (memuat username, IP, fingerprint)
+/logs/
+/reports/
+/backups/
+*.jsonl
+state.json
+status.json
+alert_dedup.json
+alert_queue.*
+audit_probe.json
+manual_results.json
+hasil-*.txt
+
+# Konfigurasi lokal
+*.local.conf
+nexus-security.conf.new
+
+# Lainnya
+__pycache__/
+*.pyc
+*.bak*
+*.tmp

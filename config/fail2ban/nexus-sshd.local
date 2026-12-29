@@ -1,0 +1,35 @@
+# NEXUS Security — Fail2ban jail for OpenSSH (installed as /etc/fail2ban/jail.d/nexus-sshd.local)
+#
+# Note: logins through the NEXUS tailnet arrive from 127.0.0.1 (tailscaled userspace forwarding), and
+# loopback is never banned (that would lock out the admin path). Fail2ban therefore guards every
+# non-loopback path (LAN during the transition, or any path opened by mistake later). The tailnet path
+# is protected by the Tailscale ACL, public keys only, MaxAuthTries/MaxStartups and the security monitor.
+[DEFAULT]
+# nftables actions use their own table (inet f2b-table): UFW and nexus_fw are never modified.
+banaction = nftables[type=multiport]
+banaction_allports = nftables[type=allports]
+ignoreself = true
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled  = true
+mode     = aggressive
+port     = 22
+backend  = systemd
+# Ubuntu unit is ssh.service; OpenSSH 10 logs authentication from the sshd-session process
+journalmatch = _SYSTEMD_UNIT=ssh.service + _COMM=sshd + _COMM=sshd-session
+maxretry = 3
+findtime = 10m
+bantime  = 1h
+bantime.increment = true
+bantime.factor    = 2
+bantime.maxtime   = 1w
+
+[recidive]
+enabled  = true
+backend  = auto
+logpath  = /var/log/fail2ban.log
+banaction = %(banaction_allports)s
+findtime = 1d
+bantime  = 1w
+maxretry = 3

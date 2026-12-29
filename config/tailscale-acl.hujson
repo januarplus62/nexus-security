@@ -1,0 +1,23 @@
+// NEXUS tailnet policy (Tailscale admin console -> Access controls). MERGE into the existing policy;
+// do not paste over it blindly. Replace both 100.x.y.z values with the Tailscale IPv4 of your devices
+// (shown by windows/Setup-NexusSSH.ps1 or `tailscale ip -4`).
+{
+  "tagOwners": {
+    "tag:nexus": ["autogroup:admin"]
+  },
+  "hosts": {
+    "nexus-windows": "100.x.y.z",    // the ONLY device allowed to SSH
+    "nexus-android": "100.x.y.z"     // example of another device: must NOT reach SSH
+  },
+  "grants": [
+    { "src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"] },
+    { "src": ["autogroup:member"], "dst": ["tag:nexus"],      "ip": ["tcp:443"] },
+    // NEW: SSH to the NEXUS server only from the authorised Windows laptop
+    { "src": ["nexus-windows"],    "dst": ["tag:nexus"],      "ip": ["tcp:22"] }
+  ],
+  // Policy tests: the admin console refuses to save the policy if any of these fail
+  "tests": [
+    { "src": "nexus-windows", "proto": "tcp", "accept": ["tag:nexus:22"] },
+    { "src": "nexus-android", "proto": "tcp", "deny":   ["tag:nexus:22"], "accept": ["tag:nexus:443"] }
+  ]
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=NEXUS SSH Security Monitor (one cycle)
+Documentation=file:///opt/nexus-security/README.md
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/nexus-security/monitoring/ssh_monitor.py
+Nice=10
+UMask=0077
+ProtectHome=read-only
+PrivateTmp=yes
+NoNewPrivileges=yes
+ReadWritePaths=/opt/nexus-security/monitoring /opt/nexus-security/logs /opt/nexus-security/reports
+TimeoutStartSec=120

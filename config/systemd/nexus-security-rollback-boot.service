@@ -1,0 +1,13 @@
+[Unit]
+Description=NEXUS Security: roll back an SSH/UFW change that was not confirmed before the reboot
+ConditionPathExists=/opt/nexus-security/config/pending_rollback
+# After (not Before) ssh: rollback.sh reloads ssh.service and would otherwise deadlock on its start job
+After=ssh.socket ssh.service ufw.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/nexus-security/scripts/rollback.sh --pending
+
+[Install]
+WantedBy=multi-user.target

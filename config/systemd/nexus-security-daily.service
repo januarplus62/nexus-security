@@ -1,0 +1,7 @@
+[Unit]
+Description=NEXUS Security daily config backup and security audit report
+
+[Service]
+Type=oneshot
+ExecStart=/opt/nexus-security/scripts/backup_config.sh
+ExecStart=/opt/nexus-security/scripts/security_audit.py

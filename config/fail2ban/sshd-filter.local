@@ -1,0 +1,4 @@
+# NEXUS Security — installed as /etc/fail2ban/filter.d/sshd.local
+# OpenSSH 10 logs authentication from the sshd-session / sshd-auth processes, not "sshd".
+[DEFAULT]
+_daemon = sshd(?:-session|-auth)?
