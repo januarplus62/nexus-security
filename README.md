@@ -17,6 +17,7 @@ dan tanpa password. Dilengkapi firewall, Fail2ban, monitoring, alert Telegram, d
 - [Pemecahan masalah](#pemecahan-masalah)
 - [Struktur folder](#struktur-folder)
 - [Batasan](#batasan)
+- [Lisensi](#lisensi)
 
 ## Fitur
 - **Hanya public key Ed25519.** Login password dan root ditolak pada profil `final`.
@@ -302,3 +303,6 @@ Panduan tambahan: [Tailscale](docs/TAILSCALE_PAIRING.md) · [Klien Windows](docs
 - Fail2ban tidak memblokir jalur Tailscale karena sumbernya loopback. Jalur itu dilindungi ACL dan public key.
 - Port-forward di router tidak bisa diperiksa dari server. Pastikan port 22 tidak diteruskan.
 - `scripts/verify_access.sh` hanya memeriksa service proyek ini. Tambahkan service lain lewat `VERIFY_EXTRA_SERVICES`.
+
+## Lisensi
+Dirilis dengan [lisensi MIT](LICENSE). Perangkat lunak ini disediakan tanpa jaminan apa pun.
