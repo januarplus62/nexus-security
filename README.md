@@ -10,6 +10,7 @@ dan tanpa password. Dilengkapi firewall, Fail2ban, monitoring, alert Telegram, d
 
 ## Daftar isi
 - [Fitur](#fitur)
+- [Teknologi](#teknologi)
 - [Persyaratan](#persyaratan)
 - [Tutorial instalasi](#tutorial-instalasi)
 - [Pemakaian sehari-hari](#pemakaian-sehari-hari)
@@ -26,6 +27,19 @@ dan tanpa password. Dilengkapi firewall, Fail2ban, monitoring, alert Telegram, d
 - **Monitoring tiap menit:** login, brute-force, perubahan konfigurasi, perangkat baru di tailnet.
 - **Alert Telegram** dengan antrean kirim ulang hingga 24 jam bila internet terputus.
 - **Backup dan audit harian**, dengan 12 pengujian keamanan.
+
+## Teknologi
+- **Bash:** instalasi, penerapan konfigurasi, backup, dan rollback.
+- **Python 3.12+** (hanya pustaka standar): monitoring SSH, audit keamanan, dan alert.
+- **PowerShell:** setup klien Windows, termasuk `ssh-agent` dan izin file key lewat `icacls`.
+- **OpenSSH:** login hanya dengan key Ed25519, dengan pertukaran kunci hibrida post-quantum (ML-KEM dan sntrup761).
+- **Tailscale** (mode userspace) dengan ACL: jalur akses pribadi tanpa membuka port ke internet.
+- **UFW:** firewall server.
+- **Fail2ban:** pemblokiran percobaan brute-force.
+- **systemd:** service dan timer untuk monitoring, health check, audit harian, dan rollback otomatis.
+- **journald:** sumber log SSH untuk monitoring dan audit.
+- **Telegram Bot API:** pengiriman alert.
+- **unattended-upgrades:** pembaruan keamanan otomatis di Ubuntu.
 
 ## Persyaratan
 
